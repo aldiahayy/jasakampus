@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FDF8F5] min-h-screen flex items-center justify-center p-4 text-gray-800">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
         <p class="text-xs font-bold tracking-widest text-[#7A1C33] uppercase">JASAKAMPUS</p>
         <h1 class="text-2xl font-bold text-gray-900 mt-1">Verifikasi Email</h1>
         <p class="text-sm text-gray-500 mt-1 mb-6 leading-relaxed">
@@ -42,8 +42,12 @@
             </button>
         </form>
 
+        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
+            Tidak menerima kode? Periksa folder <strong>Spam</strong> atau pastikan alamat email tersebut benar-benar sudah dibuat dan aktif.
+        </div>
+
         <div class="mt-5 flex items-center justify-between text-xs text-gray-500">
-            <a href="{{ route('register') }}" class="hover:underline">&lsaquo; Ubah email</a>
+            <a href="{{ route('register') }}" class="font-semibold text-gray-700 hover:underline">&lsaquo; Ubah alamat email</a>
 
             <form method="POST" action="{{ route('register.kirimUlang') }}">
                 @csrf

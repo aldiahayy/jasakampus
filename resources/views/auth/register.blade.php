@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FDF8F5] min-h-screen flex items-center justify-center p-4 text-gray-800">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
         <div class="w-12 h-12 rounded-xl bg-[#7A1C33] text-white flex items-center justify-center mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>

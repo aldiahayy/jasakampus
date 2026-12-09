@@ -35,6 +35,8 @@ class RegisteredUserController extends Controller
                     'unique:pengguna,email',
                     function (string $attribute, mixed $value, Closure $fail) {
                         $domain = strtolower(substr(strrchr($value, '@'), 1));
+
+                        // Blokir domain percobaan dan email sementara (disposable email)
                         $domainTerlarang = [
                             'example.com', 'example.org', 'example.net',
                             'test.com', 'localhost', 'mailinator.com',
@@ -49,7 +51,13 @@ class RegisteredUserController extends Controller
                             str_ends_with($domain, '.invalid')
                         ) {
                             $fail('Gunakan alamat email asli yang aktif, bukan email percobaan atau sementara.');
+                            return;
                         }
+
+                        // OPSIONAL: Hapus tanda komentar (//) di bawah ini HANYA JIKA dosen mewajibkan email khusus @unsulbar.ac.id
+                        // if (! str_ends_with($domain, 'unsulbar.ac.id')) {
+                        //     $fail('Pendaftaran hanya diperbolehkan menggunakan email resmi kampus (@unsulbar.ac.id).');
+                        // }
                     },
                 ],
                 'password' => ['required', 'string', 'min:8'],
@@ -59,7 +67,7 @@ class RegisteredUserController extends Controller
                 'nama.required' => 'Nama lengkap wajib diisi.',
                 'nama.max' => 'Nama lengkap maksimal 100 karakter.',
                 'email.required' => 'Alamat email wajib diisi.',
-                'email.email' => 'Domain email tidak valid atau tidak aktif. Gunakan alamat email asli.',
+                'email.email' => 'Alamat email tidak valid atau domain email tidak aktif.',
                 'email.unique' => 'Email ini sudah terdaftar, silakan gunakan email lain.',
                 'password.required' => 'Password wajib diisi.',
                 'password.min' => 'Password minimal terdiri dari 8 karakter.',
@@ -69,11 +77,12 @@ class RegisteredUserController extends Controller
         )->stopOnFirstFailure()->validate();
 
         $kodeOtp = (string) random_int(100000, 999999);
+        $emailBersih = strtolower(trim($validated['email']));
 
         session([
             'registrasi_tertunda' => [
                 'nama' => $validated['nama'],
-                'email' => strtolower(trim($validated['email'])),
+                'email' => $emailBersih,
                 'password_hash' => Hash::make($validated['password']),
                 'peran' => $validated['peran'],
                 'otp' => $kodeOtp,
@@ -81,9 +90,19 @@ class RegisteredUserController extends Controller
             ],
         ]);
 
-        Mail::to($validated['email'])->send(
-            new OtpRegistrasiMail($validated['nama'], $kodeOtp)
-        );
+        try {
+            Mail::to($emailBersih)->send(
+                new OtpRegistrasiMail($validated['nama'], $kodeOtp)
+            );
+        } catch (\Throwable $e) {
+            session()->forget('registrasi_tertunda');
+
+            return back()
+                ->withInput($request->except('password'))
+                ->withErrors([
+                    'email' => 'Gagal mengirim kode OTP ke email tersebut. Pastikan alamat email benar dan aktif.',
+                ]);
+        }
 
         return redirect()
             ->route('register.verifikasi')
@@ -167,9 +186,13 @@ class RegisteredUserController extends Controller
 
         session(['registrasi_tertunda' => $data]);
 
-        Mail::to($data['email'])->send(
-            new OtpRegistrasiMail($data['nama'], $kodeBaru)
-        );
+        try {
+            Mail::to($data['email'])->send(
+                new OtpRegistrasiMail($data['nama'], $kodeBaru)
+            );
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Gagal mengirim ulang kode OTP. Periksa koneksi internet Anda.');
+        }
 
         return back()->with('success', 'Kode verifikasi baru telah dikirim ke email Anda.');
     }
