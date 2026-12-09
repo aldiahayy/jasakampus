@@ -1,6 +1,6 @@
 # JasaKampus — Marketplace Layanan Jasa Mahasiswa
 
-Aplikasi web berbasis **Laravel 11** dan **Tailwind CSS** yang mempertemukan mahasiswa pencari jasa (**Pemesan**) dengan mahasiswa penyedia layanan (**Penyedia Jasa**), dilengkapi panel moderasi **Administrator**.
+Aplikasi web berbasis **Laravel 13** dan **Tailwind CSS** yang mempertemukan mahasiswa pencari jasa (**Pemesan**) dengan mahasiswa penyedia layanan (**Penyedia Jasa**), dilengkapi panel moderasi **Administrator**.
 
 ## Fitur Utama
 - **Autentikasi & Otorisasi (RBAC):** Registrasi multi-peran (`pemesan`, `penyedia`), login, pembatasan akses berbasis middleware `CekPeran`, dan status aktif/nonaktif akun.
