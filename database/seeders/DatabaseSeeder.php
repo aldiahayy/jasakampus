@@ -28,8 +28,15 @@ class DatabaseSeeder extends Seeder
         }
 
         // 2. Akun Admin
-        Pengguna::firstOrCreate(
+        Pengguna::FirstOrCreate(
             ['email' => 'admin@jasakampus.test'],
+            [
+                'nama' => 'Admin JasaKampus',
+                'password_hash' => Hash::make('password123'),
+                'peran' => 'admin',
+                'status_akun' => 'nonaktif',
+            ],
+            ['email' => 'aldisalam103@gmail.com'],
             [
                 'nama' => 'Admin JasaKampus',
                 'password_hash' => Hash::make('password123'),

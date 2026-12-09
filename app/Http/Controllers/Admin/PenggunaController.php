@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pengguna;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PenggunaController extends Controller
@@ -57,5 +59,34 @@ class PenggunaController extends Controller
             : "Status verifikasi {$pengguna->nama} dicabut.";
 
         return back()->with('success', $pesan);
+    }
+    public function destroy(Pengguna $pengguna): RedirectResponse
+    {
+        // 1. Cegah admin menghapus akunnya sendiri atau sesama admin
+        if ($pengguna->id_pengguna === Auth::id() || $pengguna->peran === 'admin') {
+            return back()->with('error', 'Akun Administrator tidak dapat dihapus.');
+        }
+
+        try {
+            DB::transaction(function () use ($pengguna) {
+                // Hapus profil penyedia jika peran akun adalah penyedia
+                if ($pengguna->peran === 'penyedia') {
+                    DB::table('profil_penyedia')
+                        ->where('id_pengguna', $pengguna->id_pengguna)
+                        ->delete();
+                }
+
+                // Hapus akun dari tabel pengguna
+                $pengguna->delete();
+            });
+
+            return back()->with('success', "Akun {$pengguna->nama} berhasil dihapus secara permanen.");
+        } catch (QueryException $e) {
+            // Tangkap error jika akun masih terikat data pesanan/jasa di database
+            return back()->with(
+                'error',
+                "Akun {$pengguna->nama} tidak dapat dihapus permanen karena masih memiliki riwayat jasa atau pesanan. Gunakan opsi Nonaktifkan akun."
+            );
+        }
     }
 }

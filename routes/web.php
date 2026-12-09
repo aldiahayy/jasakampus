@@ -92,12 +92,14 @@ Route::middleware(['auth', 'peran:penyedia'])->prefix('penyedia')->name('penyedi
 });
 
 // Rute Admin
+// Rute Admin
 Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/pengguna', [AdminPenggunaController::class, 'index'])->name('pengguna.index');
     Route::patch('/pengguna/{pengguna}/toggle-status', [AdminPenggunaController::class, 'toggleStatus'])->name('pengguna.toggleStatus');
     Route::patch('/pengguna/{pengguna}/verifikasi', [AdminPenggunaController::class, 'verifikasiPenyedia'])->name('pengguna.verifikasi');
+    Route::delete('/pengguna/{pengguna}', [AdminPenggunaController::class, 'destroy'])->name('pengguna.destroy');
 
     Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
     Route::patch('/laporan/{laporan}/tangani', [AdminLaporanController::class, 'tangani'])->name('laporan.tangani');

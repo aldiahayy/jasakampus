@@ -148,4 +148,30 @@ class AutentikasiTest extends TestCase
 
         $response->assertStatus(403);
     }
+    public function test_admin_dapat_menghapus_akun_pemesan_atau_penyedia(): void
+    {
+        $admin = Pengguna::create([
+            'nama' => 'Admin Utama',
+            'email' => 'admin@gmail.com',
+            'password_hash' => Hash::make('password123'),
+            'peran' => 'admin',
+            'status_akun' => 'aktif',
+        ]);
+
+        $pemesan = Pengguna::create([
+            'nama' => 'Akun Dihapus',
+            'email' => 'hapus@gmail.com',
+            'password_hash' => Hash::make('password123'),
+            'peran' => 'pemesan',
+            'status_akun' => 'aktif',
+        ]);
+
+        $response = $this->actingAs($admin)
+            ->delete(route('admin.pengguna.destroy', $pemesan->id_pengguna));
+
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('pengguna', [
+            'id_pengguna' => $pemesan->id_pengguna,
+        ]);
+    }
 }
