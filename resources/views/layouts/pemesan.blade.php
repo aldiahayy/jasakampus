@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'JasaKampus') - JasaKampus</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-[#FDF8F5] min-h-screen text-gray-800 overflow-x-hidden">
     <nav class="bg-white border-b border-gray-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
@@ -16,13 +18,13 @@
                 </a>
 
                 <!-- Pencarian versi Tablet/Desktop -->
-                <form method="GET" action="{{ route('pemesan.beranda') }}" class="hidden md:flex flex-1 max-w-lg items-center">
+                <form method="GET" action="{{ route('pemesan.jasa.index') }}" class="hidden md:flex flex-1 max-w-lg items-center">
                     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari jasa di kampusmu..."
-                           class="w-full px-3.5 py-2 rounded-l-xl border border-gray-200 bg-[#FDF8F5]/60 text-sm focus:outline-none focus:border-[#7A1C33]">
+                        class="w-full px-3.5 py-2 rounded-l-xl border border-gray-200 bg-[#FDF8F5]/60 text-sm focus:outline-none focus:border-[#7A1C33]">
                     <button type="submit" aria-label="Cari"
-                            class="px-4 py-2 rounded-r-xl bg-[#7A1C33] hover:bg-[#5E1426] text-white transition">
+                        class="px-4 py-2 rounded-r-xl bg-[#7A1C33] hover:bg-[#5E1426] text-white transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </button>
                 </form>
@@ -30,15 +32,15 @@
                 <!-- Menu Navigasi Desktop -->
                 <div class="hidden md:flex items-center gap-2 text-sm font-medium shrink-0">
                     <a href="{{ route('pemesan.beranda') }}"
-                       class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('pemesan.beranda') || request()->routeIs('pemesan.jasa.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                        class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('pemesan.beranda') || request()->routeIs('pemesan.jasa.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
                         Beranda
                     </a>
                     <a href="{{ route('pemesan.pesanan.index') }}"
-                       class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('pemesan.pesanan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                        class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('pemesan.pesanan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
                         Pesanan
                     </a>
                     <a href="{{ route('laporan.index') }}"
-                       class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('laporan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                        class="px-3 py-1.5 rounded-xl transition {{ request()->routeIs('laporan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
                         Laporan
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
@@ -51,22 +53,22 @@
 
                 <!-- Tombol Hamburger Mobile -->
                 <button type="button" onclick="document.getElementById('mobileMenuPemesan').classList.toggle('hidden')"
-                        aria-label="Buka Menu"
-                        class="md:hidden p-2 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
+                    aria-label="Buka Menu"
+                    class="md:hidden p-2 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
             </div>
 
             <!-- Pencarian versi Mobile (Baris Kedua) -->
-            <form method="GET" action="{{ route('pemesan.beranda') }}" class="mt-2.5 flex md:hidden items-center">
+            <form method="GET" action="{{ route('pemesan.jasa.index') }}" class="mt-2.5 flex md:hidden items-center">
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari jasa di kampusmu..."
-                       class="w-full px-3.5 py-2 rounded-l-xl border border-gray-200 bg-[#FDF8F5]/60 text-xs focus:outline-none focus:border-[#7A1C33]">
+                    class="w-full px-3.5 py-2 rounded-l-xl border border-gray-200 bg-[#FDF8F5]/60 text-xs focus:outline-none focus:border-[#7A1C33]">
                 <button type="submit" aria-label="Cari"
-                        class="px-3.5 py-2 rounded-r-xl bg-[#7A1C33] text-white">
+                    class="px-3.5 py-2 rounded-r-xl bg-[#7A1C33] text-white">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </button>
             </form>
@@ -74,15 +76,15 @@
             <!-- Dropdown Menu Mobile -->
             <div id="mobileMenuPemesan" class="hidden md:hidden mt-3 pt-3 border-t border-gray-100 flex flex-col gap-1.5 text-sm font-medium">
                 <a href="{{ route('pemesan.beranda') }}"
-                   class="px-3 py-2 rounded-xl {{ request()->routeIs('pemesan.beranda') || request()->routeIs('pemesan.jasa.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
+                    class="px-3 py-2 rounded-xl {{ request()->routeIs('pemesan.beranda') || request()->routeIs('pemesan.jasa.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
                     Beranda
                 </a>
                 <a href="{{ route('pemesan.pesanan.index') }}"
-                   class="px-3 py-2 rounded-xl {{ request()->routeIs('pemesan.pesanan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
+                    class="px-3 py-2 rounded-xl {{ request()->routeIs('pemesan.pesanan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
                     Pesanan
                 </a>
                 <a href="{{ route('laporan.index') }}"
-                   class="px-3 py-2 rounded-xl {{ request()->routeIs('laporan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
+                    class="px-3 py-2 rounded-xl {{ request()->routeIs('laporan.*') ? 'bg-[#F5E6DC] text-[#7A1C33] font-semibold' : 'text-gray-700 hover:bg-gray-50' }}">
                     Laporan
                 </a>
                 <form method="POST" action="{{ route('logout') }}" class="pt-1">
@@ -97,18 +99,19 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-7">
         @if (session('success'))
-            <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-sm text-green-800">
-                {{ session('success') }}
-            </div>
+        <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-sm text-green-800">
+            {{ session('success') }}
+        </div>
         @endif
 
         @if (session('error'))
-            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
-                {{ session('error') }}
-            </div>
+        <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+            {{ session('error') }}
+        </div>
         @endif
 
         @yield('content')
     </main>
 </body>
+
 </html>

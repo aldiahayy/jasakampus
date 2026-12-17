@@ -5,43 +5,23 @@ namespace App\Http\Controllers\Pemesan;
 use App\Http\Controllers\Controller;
 use App\Models\Jasa;
 use App\Models\Kategori;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BerandaController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $daftarKategori = Kategori::orderBy('nama_kategori')->get();
+        $daftarKategori = Kategori::orderBy('id_kategori')->take(6)->get();
 
-        $query = Jasa::with(['kategori', 'penyedia.pengguna', 'penyedia.portfolio'])
+        $jasaPopuler = Jasa::with(['kategori', 'penyedia'])
+            ->withCount('pesanan')
             ->withAvg('ulasan', 'rating')
-            ->withCount('ulasan')
-            ->where('status_jasa', 'aktif')
-            ->whereHas('penyedia.pengguna', fn ($q) => $q->where('status_akun', 'aktif'));
+            ->orderByDesc('pesanan_count')
+            ->orderByDesc('ulasan_avg_rating')
+            ->latest()
+            ->take(6)
+            ->get();
 
-        if ($request->filled('q')) {
-            $kataKunci = trim($request->input('q'));
-            $query->where(function ($sub) use ($kataKunci) {
-                $sub->where('judul', 'like', "%{$kataKunci}%")
-                    ->orWhere('deskripsi', 'like', "%{$kataKunci}%");
-            });
-        }
-
-        if ($request->filled('kategori')) {
-            $query->where('id_kategori', $request->input('kategori'));
-        }
-
-        if ($request->filled('harga_min') && is_numeric($request->input('harga_min'))) {
-            $query->where('harga', '>=', (float) $request->input('harga_min'));
-        }
-
-        if ($request->filled('harga_max') && is_numeric($request->input('harga_max'))) {
-            $query->where('harga', '<=', (float) $request->input('harga_max'));
-        }
-
-        $daftarJasa = $query->orderByDesc('created_at')->paginate(12)->withQueryString();
-
-        return view('pemesan.beranda', compact('daftarKategori', 'daftarJasa'));
+        return view('pemesan.beranda', compact('daftarKategori', 'jasaPopuler'));
     }
 }

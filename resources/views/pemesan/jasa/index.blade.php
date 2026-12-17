@@ -73,14 +73,18 @@
                     <a href="{{ route('pemesan.jasa.show', $jasa->id_jasa) }}"
                        class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:border-[#7A1C33] hover:shadow-md transition flex flex-col justify-between group">
                         <div>
-                            <!-- Gambar dari Tabel Portfolio -->
+                           <!-- Gambar dari Portfolio atau Fallback Folder public/img/ -->
                             <div class="w-full h-36 bg-[#F5E6DC] overflow-hidden">
-                                @if ($jasa->gambar_sampul)
-                                    <img src="{{ asset('storage/' . $jasa->gambar_sampul) }}" alt="{{ $jasa->judul }}"
-                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                @php
+                                    $gambarJasa = \App\Support\GambarJasaHelper::urlJasa($jasa);
+                                @endphp
+
+                                @if ($gambarJasa)
+                                    <img src="{{ $gambarJasa }}" alt="{{ $jasa->judul }}"
+                                         class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300">
                                 @else
                                     <div class="w-full h-full flex flex-col items-center justify-center text-[#7A1C33]/70 px-4 text-center">
-                                        <span class="text-xs font-bold uppercase tracking-wider">{{ $jasa->kategori->nama_kategori }}</span>
+                                        <span class="text-xs font-bold uppercase tracking-wider">{{ $jasa->kategori->nama_kategori ?? 'JasaKampus' }}</span>
                                     </div>
                                 @endif
                             </div>
