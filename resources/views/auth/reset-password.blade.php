@@ -25,7 +25,7 @@
                 class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[#7A1C33]">
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#7A1C33] hover:bg-[#5E1426] text-white font-semibold transition">
+        <button type="submit" class="jk-btn-primary jk-btn-shimmer w-full mt-2">
             Simpan Password Baru
         </button>
     </form>
