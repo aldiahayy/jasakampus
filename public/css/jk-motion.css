@@ -1021,17 +1021,15 @@ body {
 }
 
 .jk-login-shell {
-    display: grid;
-    grid-template-columns: 1.06fr 0.94fr;
-    max-width: 940px;
+    display: block;
+    max-width: 448px;
     width: 100%;
     margin: 0 auto;
-    border-radius: 26px;
+    border-radius: 20px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(14px);
+    background: #ffffff;
     border: 1px solid rgba(122, 28, 51, 0.12);
-    box-shadow: var(--jk-shadow-lg);
+    box-shadow: 0 14px 32px -18px rgba(59, 11, 23, 0.22);
 }
 
 .jk-login-brand {
