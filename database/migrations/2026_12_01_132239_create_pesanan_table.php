@@ -28,7 +28,7 @@ return new class extends Migration
             $table->foreign('id_jasa')
                   ->references('id_jasa')
                   ->on('jasa')
-                  ->onDelete('restrict');
+                  ->onDelete('cascade');
         });
     }
 
