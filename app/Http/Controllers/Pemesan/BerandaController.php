@@ -14,6 +14,8 @@ class BerandaController extends Controller
         $daftarKategori = Kategori::orderBy('id_kategori')->take(6)->get();
 
         $jasaPopuler = Jasa::with(['kategori', 'penyedia'])
+            ->where('status_jasa', 'aktif')
+            ->whereHas('penyedia.pengguna', fn($q) => $q->where('status_akun', 'aktif'))
             ->withCount('pesanan')
             ->withAvg('ulasan', 'rating')
             ->orderByDesc('pesanan_count')

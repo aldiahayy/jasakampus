@@ -67,10 +67,9 @@ class LupaPasswordController extends Controller
 
     public function showResetForm(Request $request): View|RedirectResponse
     {
-        if (! $request->hasValidSignature()) {
-            return redirect()
-                ->route('password.request')
-                ->with('error', 'Tautan reset password tidak valid atau sudah kedaluwarsa.');
+        if (! $request->hasValidSignatureWhileIgnoring(['i'])) {
+            return redirect()->route('password.request')
+                ->with('error', 'Tautan tidak valid atau sudah kadaluarsa.');
         }
 
         $pengguna = Pengguna::where('email', $request->query('email'))->first();
